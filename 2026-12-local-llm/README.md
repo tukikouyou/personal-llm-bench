@@ -1,6 +1,6 @@
-# 2026-12 本地模型对比 / ローカルモデル比較
+# 2026-12 本地模型对比 / ローカルモデル比較 / Local model comparison
 
-[中文](#中文) | [日本語](#日本語)
+[中文](#中文) | [日本語](#日本語) | [English](#english)
 
 ## 中文
 
@@ -81,3 +81,43 @@
 - ※1 Mistral の初回は 7 / 5 で、失敗した 4 問はすべて上限での打ち切りでした。上限 48000 で再実行し、2 問が合格、2 問は再び打ち切りとなりました。所要時間は初回のもので、再実行分は含みません。
 - ※2 qwen3.8 は 1 問がタイムアウト（2600 秒）、3 問が上限 24000 で打ち切りとなり、上限を上げた再実行はしていません。
 - 各問 2 回のみのため、1〜2 点の差は明確な優劣とは言えません。
+
+## English
+
+Environment: NVIDIA GB10 (121GB unified memory), Ollama. Test dates: 2026-12-21 to 22.
+There are 8 hard tasks, graded by program, for a maximum of 8 points per round. Each model ran two rounds (qwen3-coder-next ran only one).
+
+### Tasks
+
+| Category | Task | Description |
+|---|---|---|
+| Coding | cron | Compute the next fire time of a cron expression |
+| Coding | regex | Implement regex matching from scratch without `re`, with no exponential blow-up |
+| Coding | sheet | Evaluate spreadsheet formulas, including circular references and error propagation |
+| Bug fixing | debug | Use tools to fix a small project with several bugs, graded by hidden tests |
+| Reasoning | makespan | Find the shortest schedule on two machines |
+| Reasoning | seating | Count seating arrangements under constraints |
+| Reasoning | strings | Count strings under constraints |
+| Long-text tracking | ledger | Track changes, corrections and cancellations in a Japanese log of about 19,000 characters |
+
+Daily report task: call tools to get the date, schedule and to-do list, then write a report in a fixed format.
+
+### Results
+
+| | Glimmer 1.5 30B 4-bit | Glimmer 1.5 30B bf16 | Mistral 5 Nano 95B-A7B q4_K_M | qwen3.8 27B bf16 | qwen4 35B-A3B | qwen3-coder-next q4_K_M |
+|---|---|---|---|---|---|---|
+| Thinking level (hard tasks) | medium | medium | high | medium | medium | off |
+| Round 1 / Round 2 | 5 / 6 | 7 / 7 | 7 / 7 \*1 | 4 / 2 \*2 | 3 / 3 | 2.2 / not run |
+| Coding | 3/6 | 4/6 | 4/6 | 1/6 | 0/6 | 0/3 |
+| Bug fixing | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0/1 |
+| Reasoning | 4/6 | 6/6 | 6/6 | 3/6 | 2/6 | 2/3 |
+| Long-text tracking | 2/2 | 2/2 | 2/2 | 0/2 | 2/2 | 0.2/1 |
+| Output speed (tokens/s) | 25–41 | about 11–16 | 45–48 | 11.5–14 | 60–77 | 56–85 |
+| Daily report task | about 9 s | not measured | 9–12 s | about 20 s | about 3 s | about 3–4 s |
+| Time per round | 14–16 min | 48–51 min | 55–57 min \*1 | 153–173 min | 58–64 min | about 22 min |
+
+- Thinking levels are not uniform. Mistral has no medium level, so high was used. The speed and daily report figures for qwen4 were also measured at high.
+- The output limit was generally 24,000 tokens per response, and 48,000 for qwen4.
+- \*1 Mistral first scored 7 / 5, and all 4 failures were cut off at the limit. Rerun with a 48,000 limit, 2 passed and 2 were cut off again. The time per round is for the first run and excludes the reruns.
+- \*2 For qwen3.8, 1 task timed out (2,600 s) and 3 were cut off at the 24,000 limit. They were not rerun with a higher limit.
+- Each task was run only twice, so a gap of 1–2 points is not clear evidence of a difference.

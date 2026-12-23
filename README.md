@@ -1,12 +1,12 @@
 # personal-llm-bench
 
-[中文](#中文) | [日本語](#日本語)
+[中文](#中文) | [日本語](#日本語) | [English](#english)
 
-## 测试目录 / テスト一覧
+## 测试目录 / テスト一覧 / Tests
 
-| 日期 / 日付 | 内容 | 结果 / 結果 |
+| 日期 / 日付 / Date | 内容 / Topic | 结果 / 結果 / Results |
 |---|---|---|
-| 2026-12 | 本地模型对比（NVIDIA GB10，Ollama）/ ローカルモデル比較 | [2026-12-local-llm](2026-12-local-llm/README.md) |
+| 2026-12 | 本地模型对比（NVIDIA GB10，Ollama）/ ローカルモデル比較 / Local model comparison | [2026-12-local-llm](2026-12-local-llm/README.md) |
 
 ## 中文
 
@@ -23,3 +23,11 @@
 - テストごとにフォルダを分け、結果の表とテスト条件を載せています。
 - 現在は結果のみを公開しており、テスト用スクリプトとモデルの生の出力は含みません。
 - サンプル数が少なく、結果は記載のハードウェア・量子化・設定に限ったものです。参考程度にご覧ください。
+
+## English
+
+A record of my personal tests of large language models. The goal is to pick models that suit my own daily use (AI assistants, coding, daily reports, Chinese and Japanese text), not to build a general leaderboard.
+
+- Each test has its own folder with result tables and test conditions.
+- Only results are published for now. Test scripts and raw model outputs are not included.
+- Sample sizes are small, and results apply only to the hardware, quantization and settings listed. Treat them as a rough reference.
